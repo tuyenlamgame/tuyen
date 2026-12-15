@@ -10,9 +10,11 @@ function App() {
   console.log("Render App");
 
   function handleLike(id) {
-    setPosts(prev => prev.map(post =>
-      post.id === id ? { ...post, likes: post.likes + 1 } : post
-    ));
+    setPosts((prev) =>
+      prev.map((post) =>
+        post.id === id ? { ...post, likes: post.likes + 1 } : post
+      )
+    );
   }
 
   useEffect(() => {
@@ -20,16 +22,56 @@ function App() {
   }, [posts.length]);
 
   return (
-    <>
+    <div className="app-shell">
       <Header />
       <main className="page">
-        <button onClick={() => setShowFeed(prev => !prev)}>
-          {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
-        </button>
+        <div className="toolbar">
+          <button
+            type="button"
+            className="toggle-btn"
+            onClick={() => setShowFeed((prev) => !prev)}
+          >
+            {showFeed ? (
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                <path d="M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61" />
+                <line x1="2" x2="22" y1="2" y2="22" />
+              </svg>
+            ) : (
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                <circle cx="12" cy="12" r="3" />
+              </svg>
+            )}
+            {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
+          </button>
+        </div>
         {showFeed && <NewsFeed posts={posts} onLike={handleLike} />}
       </main>
       <Footer />
-    </>
+    </div>
   );
 }
+
 export default App;
