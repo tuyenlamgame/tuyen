@@ -1,5 +1,5 @@
 export const initialPosts = [
-  { id: 1, author: "Nguyễn Minh Anh", time: "08:30", content: "Hôm nay bắt đầu học React!", likes: 4 },
+  { id: 1, author: "Nguyễn Minh Anh", time: "08:30", content: "Hôm nay bắt đầu học React!", likes: 100 },
   { id: 2, author: "Trần Quốc Bảo", time: "09:15", content: "Mình vừa tạo Component đầu tiên.", likes: 7 },
   { id: 3, author: "Lê Hoài Nam", time: "10:00", content: "Props giúp tái sử dụng giao diện.", likes: 2 },
   { id: 4, author: "Phạm Thu Hà", time: "11:20", content: "State thay đổi, giao diện cập nhật.", likes: 9 },
