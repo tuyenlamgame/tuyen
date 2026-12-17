@@ -1,10 +1,26 @@
+import { Fragment } from "react";
+import { getHighlightSegments } from "../utils/searchPosts";
+
 function getInitials(name) {
   const parts = name.trim().split(/\s+/);
   if (parts.length === 1) return parts[0][0].toUpperCase();
   return (parts[parts.length - 2][0] + parts[parts.length - 1][0]).toUpperCase();
 }
 
-function PostCard({ post, onLike }) {
+function HighlightedText({ text, query }) {
+  const segments = getHighlightSegments(text, query);
+  return segments.map((segment, index) =>
+    segment.match ? (
+      <mark key={index} className="search-highlight">
+        {segment.text}
+      </mark>
+    ) : (
+      <Fragment key={index}>{segment.text}</Fragment>
+    )
+  );
+}
+
+function PostCard({ post, onLike, searchQuery = "" }) {
   console.log("Render PostCard:", post.id);
   const isLiked = Boolean(post.liked);
 
@@ -15,11 +31,15 @@ function PostCard({ post, onLike }) {
           <span className="avatar" aria-hidden="true">
             {getInitials(post.author)}
           </span>
-          <strong>{post.author}</strong>
+          <strong>
+            <HighlightedText text={post.author} query={searchQuery} />
+          </strong>
         </div>
         <span className="post-time">{post.time}</span>
       </div>
-      <p className="post-content">{post.content}</p>
+      <p className="post-content">
+        <HighlightedText text={post.content} query={searchQuery} />
+      </p>
       <div className="post-actions">
         <span className={isLiked ? "post-likes is-liked" : "post-likes"}>
           <svg

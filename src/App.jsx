@@ -1,13 +1,22 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Header from "./components/Header";
+import SearchBar from "./components/SearchBar";
 import NewsFeed from "./components/NewsFeed";
 import Footer from "./components/Footer";
 import { initialPosts } from "./data/posts";
+import { filterPosts } from "./utils/searchPosts";
 
 function App() {
   const [posts, setPosts] = useState(initialPosts);
   const [showFeed, setShowFeed] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const searchInputRef = useRef(null);
   console.log("Render App");
+
+  const filteredPosts = useMemo(
+    () => filterPosts(posts, searchQuery),
+    [posts, searchQuery]
+  );
 
   function handleLike(id) {
     setPosts((prev) =>
@@ -19,6 +28,18 @@ function App() {
     );
   }
 
+  function handleSearchChange(nextQuery) {
+    setSearchQuery(nextQuery);
+    if (!showFeed && nextQuery.trim().length > 0) {
+      setShowFeed(true);
+    }
+  }
+
+  function handleClearSearch() {
+    setSearchQuery("");
+    searchInputRef.current?.focus();
+  }
+
   useEffect(() => {
     document.title = `Letters Social - ${posts.length} bài viết`;
   }, [posts.length]);
@@ -28,6 +49,12 @@ function App() {
       <Header />
       <main className="page">
         <div className="toolbar">
+          <SearchBar
+            value={searchQuery}
+            onChange={handleSearchChange}
+            onClear={handleClearSearch}
+            inputRef={searchInputRef}
+          />
           <button
             type="button"
             className="toggle-btn"
@@ -69,7 +96,15 @@ function App() {
             {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
           </button>
         </div>
-        {showFeed && <NewsFeed posts={posts} onLike={handleLike} />}
+        {showFeed && (
+          <NewsFeed
+            posts={filteredPosts}
+            totalCount={posts.length}
+            searchQuery={searchQuery}
+            onLike={handleLike}
+            onClearSearch={handleClearSearch}
+          />
+        )}
       </main>
       <Footer />
     </div>
