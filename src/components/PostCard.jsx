@@ -1,11 +1,6 @@
 import { Fragment } from "react";
+import { getInitials } from "../utils/postHelpers";
 import { getHighlightSegments } from "../utils/searchPosts";
-
-function getInitials(name) {
-  const parts = name.trim().split(/\s+/);
-  if (parts.length === 1) return parts[0][0].toUpperCase();
-  return (parts[parts.length - 2][0] + parts[parts.length - 1][0]).toUpperCase();
-}
 
 function HighlightedText({ text, query }) {
   const segments = getHighlightSegments(text, query);
