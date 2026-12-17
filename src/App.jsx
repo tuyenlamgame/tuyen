@@ -75,7 +75,11 @@ function App() {
   }, [posts, activeTab, selectedMemberKey, searchQuery]);
 
   function handleLike(id) {
-    setLikedIds((prev) => (prev.includes(id) ? prev : [...prev, id]));
+    setLikedIds((prev) =>
+      prev.includes(id)
+        ? prev.filter((likedId) => likedId !== id)
+        : [...prev, id]
+    );
   }
 
   function handleCreatePost({ author, content }) {

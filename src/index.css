@@ -666,7 +666,18 @@ button:focus-visible {
   border-color: var(--accent);
 }
 
-.like-btn.is-liked,
+.like-btn.is-liked {
+  background: #e9eff6;
+  color: var(--accent);
+  border-color: #c2d0e0;
+}
+
+.like-btn.is-liked:hover {
+  background: #dce6f2;
+  color: var(--accent-hover);
+  border-color: #9db2cc;
+}
+
 .like-btn:disabled {
   background: #e9eff6;
   color: var(--accent);

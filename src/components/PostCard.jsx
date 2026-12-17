@@ -55,7 +55,8 @@ function PostCard({ post, onLike, searchQuery = "" }) {
         <button
           type="button"
           className={isLiked ? "like-btn is-liked" : "like-btn"}
-          disabled={isLiked}
+          aria-pressed={isLiked}
+          title={isLiked ? "Nhấn để bỏ thích" : "Thích bài viết"}
           onClick={() => onLike(post.id)}
         >
           <svg
