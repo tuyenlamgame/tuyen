@@ -22,7 +22,7 @@ export function getSearchTerms(query) {
 }
 
 /**
- * Lọc danh sách bài viết theo nội dung hoặc tên tác giả.
+ * Lọc danh sách bài viết theo nội dung, tác giả hoặc chủ đề.
  */
 export function filterPosts(posts, query) {
   const terms = getSearchTerms(query);
@@ -31,9 +31,13 @@ export function filterPosts(posts, query) {
   return posts.filter((post) => {
     const normalizedAuthor = normalizeText(post.author);
     const normalizedContent = normalizeText(post.content);
+    const normalizedTopic = normalizeText(post.topic);
 
     return terms.every(
-      (term) => normalizedAuthor.includes(term) || normalizedContent.includes(term)
+      (term) =>
+        normalizedAuthor.includes(term) ||
+        normalizedContent.includes(term) ||
+        normalizedTopic.includes(term)
     );
   });
 }

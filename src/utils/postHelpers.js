@@ -56,11 +56,13 @@ export function computeMemberStats(posts) {
 export function computeOverviewStats(posts) {
   let totalLikes = 0;
   let likedCount = 0;
+  let savedCount = 0;
   const members = new Set();
 
   for (const post of posts) {
     totalLikes += Number(post.likes) || 0;
     if (post.liked) likedCount += 1;
+    if (post.saved) savedCount += 1;
     const cleanAuthor = String(post.author || "").trim().toLowerCase();
     if (cleanAuthor) members.add(cleanAuthor);
   }
@@ -69,6 +71,16 @@ export function computeOverviewStats(posts) {
     totalPosts: posts.length,
     totalLikes,
     likedCount,
+    savedCount,
     memberCount: members.size,
   };
+}
+
+/**
+ * Lấy top bài viết có lượt thích cao nhất.
+ */
+export function getTopPosts(posts, limit = 4) {
+  return [...posts]
+    .sort((a, b) => (Number(b.likes) || 0) - (Number(a.likes) || 0))
+    .slice(0, limit);
 }

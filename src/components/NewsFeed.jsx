@@ -1,7 +1,17 @@
 import { useEffect } from "react";
 import PostCard from "./PostCard";
 
-function getFeedHeading({ activeTab, selectedMember, trimmedQuery, count, total }) {
+function getFeedHeading({
+  activeTab,
+  selectedTopic,
+  selectedMember,
+  trimmedQuery,
+  count,
+  total,
+}) {
+  if (activeTab === "saved") {
+    return `Bài viết đã lưu (${count})`;
+  }
   if (activeTab === "liked" && selectedMember) {
     return `Bài đã thích của ${selectedMember.author} (${count})`;
   }
@@ -10,6 +20,9 @@ function getFeedHeading({ activeTab, selectedMember, trimmedQuery, count, total 
   }
   if (selectedMember) {
     return `Bài viết của ${selectedMember.author} (${count})`;
+  }
+  if (selectedTopic && selectedTopic !== "Tất cả") {
+    return `Chủ đề ${selectedTopic} (${count})`;
   }
   if (trimmedQuery) {
     return `Kết quả tìm kiếm (${count}/${total} bài viết)`;
@@ -21,13 +34,18 @@ function NewsFeed({
   posts,
   totalCount,
   activeTab = "all",
+  selectedTopic = "Tất cả",
+  onlyLiked = false,
   selectedMember = null,
   searchQuery = "",
+  currentUser = null,
+  highlightedPostId = null,
   onLike,
+  onSave,
+  onDelete,
   onClearMember,
   onClearFilters,
 }) {
-  console.log("Render NewsFeed");
   useEffect(() => {
     console.log("NewsFeed: effect setup");
     return () => console.log("NewsFeed: effect cleanup");
@@ -36,77 +54,25 @@ function NewsFeed({
   const total = totalCount ?? posts.length;
   const trimmedQuery = searchQuery.trim();
   const isSearching = trimmedQuery.length > 0;
-  const isLikedOnly = activeTab === "liked";
-  const hasAnyFilter = isLikedOnly || Boolean(selectedMember) || isSearching;
-  const heading = getFeedHeading({
-    activeTab,
-    selectedMember,
-    trimmedQuery,
-    count: posts.length,
-    total,
-  });
+  const isLikedOnly = activeTab === "liked" || onlyLiked;
+  const isSavedOnly = activeTab === "saved";
+  const hasTopicFilter = selectedTopic && selectedTopic !== "Tất cả";
+  const hasAnyFilter =
+    isLikedOnly || isSavedOnly || hasTopicFilter || Boolean(selectedMember) || isSearching;
 
-  return (
-    <section className="feed">
-      <div className="feed-header">
-        <h2>{heading}</h2>
-        {selectedMember && onClearMember && (
-          <button
-            type="button"
-            className="filter-chip"
-            onClick={onClearMember}
-            title="Bỏ lọc thành viên"
-          >
-            <span>Tác giả: {selectedMember.author}</span>
-            <svg
-              width="13"
-              height="13"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2.2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="M18 6 6 18" />
-              <path d="m6 6 12 12" />
-            </svg>
-          </button>
-        )}
-      </div>
-
-      {posts.length === 0 ? (
-        <div className="feed-empty" role="status">
-          <div className="feed-empty-icon" aria-hidden="true">
-            <svg
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.75"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              {isLikedOnly && !isSearching && !selectedMember ? (
-                <path d="m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z" />
-              ) : (
-                <>
-                  <circle cx="11" cy="11" r="8" />
-                  <path d="m21 21-4.3-4.3" />
-                  <path d="M8 11h6" />
-                </>
-              )}
-            </svg>
-          </div>
-          {isLikedOnly && !isSearching && !selectedMember ? (
+  if (posts.length === 0) {
+    return (
+      <section className="feed">
+        <div className="feed-empty empty-feed" role="status">
+          {!hasAnyFilter ? (
             <>
-              <h3>Chưa có bài viết đã thích nào</h3>
-              <p>
-                Nhấn nút Thích ở bất kỳ bài viết nào để lưu lại vào mục này, kể cả
-                khi bạn tải lại trang.
-              </p>
+              <h3>Bảng tin đang trống</h3>
+              <p>Chưa có bài viết nào. Hãy đăng bài đầu tiên!</p>
+            </>
+          ) : isSavedOnly && !isSearching && !selectedMember && !hasTopicFilter ? (
+            <>
+              <h3>Chưa có bài viết đã lưu nào</h3>
+              <p>Nhấn nút Lưu ở bất kỳ bài viết nào để xem lại sau.</p>
               {onClearFilters && (
                 <button
                   type="button"
@@ -117,13 +83,27 @@ function NewsFeed({
                 </button>
               )}
             </>
-          ) : hasAnyFilter ? (
+          ) : isLikedOnly && !isSearching && !selectedMember && !hasTopicFilter ? (
+            <>
+              <h3>Chưa có bài viết đã thích nào</h3>
+              <p>Nhấn nút Thích ở bất kỳ bài viết nào để lưu lại vào mục này.</p>
+              {onClearFilters && (
+                <button
+                  type="button"
+                  className="empty-reset-btn"
+                  onClick={onClearFilters}
+                >
+                  Xem tất cả bài viết
+                </button>
+              )}
+            </>
+          ) : (
             <>
               <h3>Không tìm thấy bài viết phù hợp</h3>
               <p>
                 {isSearching
                   ? `Không có bài viết nào khớp với “${trimmedQuery}” trong bộ lọc hiện tại.`
-                  : "Không có bài viết nào khớp với bộ lọc hiện tại."}
+                  : "Chưa có bài viết nào trong chủ đề hoặc bộ lọc hiện tại."}
               </p>
               {onClearFilters && (
                 <button
@@ -135,22 +115,74 @@ function NewsFeed({
                 </button>
               )}
             </>
-          ) : (
-            <h3>Chưa có bài viết nào</h3>
           )}
         </div>
-      ) : (
-        <div className="feed-list">
-          {posts.map((post) => (
+      </section>
+    );
+  }
+
+  const heading = getFeedHeading({
+    activeTab: isLikedOnly ? "liked" : activeTab,
+    selectedTopic,
+    selectedMember,
+    trimmedQuery,
+    count: posts.length,
+    total,
+  });
+
+  return (
+    <section className="feed">
+      <div className="feed-header">
+        <div className="feed-heading-group">
+          <h2>{heading}</h2>
+          <span className="feed-showing-count">
+            Đang hiển thị {posts.length}/{total} bài viết
+          </span>
+        </div>
+        <div className="feed-header-chips">
+          {selectedMember && onClearMember && (
+            <button
+              type="button"
+              className="filter-chip"
+              onClick={onClearMember}
+              title="Bỏ lọc thành viên"
+            >
+              <span>Tác giả: {selectedMember.author}</span>
+              <span>✕</span>
+            </button>
+          )}
+          {hasAnyFilter && onClearFilters && (
+            <button
+              type="button"
+              className="filter-chip"
+              onClick={onClearFilters}
+            >
+              Xóa bộ lọc
+            </button>
+          )}
+        </div>
+      </div>
+
+      <div className="feed-list">
+        {posts.map((post) => {
+          const canDelete = Boolean(
+            post.isCustom ||
+              (currentUser && post.authorEmail && post.authorEmail === currentUser.email)
+          );
+          return (
             <PostCard
               key={post.id}
               post={post}
               onLike={onLike}
+              onSave={onSave}
+              onDelete={onDelete}
+              canDelete={canDelete}
               searchQuery={searchQuery}
+              isFocused={post.id === highlightedPostId}
             />
-          ))}
-        </div>
-      )}
+          );
+        })}
+      </div>
     </section>
   );
 }

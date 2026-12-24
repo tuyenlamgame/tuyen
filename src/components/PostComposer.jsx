@@ -2,8 +2,19 @@ import { useEffect, useState } from "react";
 
 const MAX_CONTENT_LENGTH = 500;
 
-function PostComposer({ onCreatePost, defaultAuthor = "" }) {
+function PostComposer({
+  topics,
+  currentUser,
+  onCreatePost,
+  onCancel,
+  onOpenAuth,
+  defaultAuthor = "",
+  sending = false,
+  sendError = "",
+}) {
+  const selectableTopics = topics.filter((topicItem) => topicItem !== "Tất cả");
   const [author, setAuthor] = useState(defaultAuthor);
+  const [topic, setTopic] = useState(selectableTopics[0] || "Chia sẻ");
   const [content, setContent] = useState("");
   const [error, setError] = useState("");
   const [statusMessage, setStatusMessage] = useState("");
@@ -14,23 +25,36 @@ function PostComposer({ onCreatePost, defaultAuthor = "" }) {
     return () => window.clearTimeout(timer);
   }, [statusMessage]);
 
-  function submitPost() {
-    const trimmedAuthor = author.trim();
+  async function submitPost() {
+    if (sending) return;
+    const trimmedAuthor = currentUser ? currentUser.name : author.trim();
     const trimmedContent = content.trim();
 
     if (!trimmedAuthor) {
-      setError("Vui lòng nhập tên tác giả.");
+      setError("Vui lòng nhập tên tác giả hoặc đăng nhập.");
       return;
     }
-    if (!trimmedContent) {
-      setError("Vui lòng nhập nội dung bài viết.");
+    if (trimmedContent.length < 6) {
+      setError("Nội dung bài viết cần ít nhất 6 ký tự.");
       return;
     }
 
-    onCreatePost({ author: trimmedAuthor, content: trimmedContent });
-    setAuthor(trimmedAuthor);
-    setContent("");
     setError("");
+    const result = await onCreatePost({
+      author: trimmedAuthor,
+      topic,
+      content: trimmedContent,
+    });
+
+    if (result && !result.ok) {
+      setError(result.error || "Gửi bài viết thất bại. Vui lòng thử lại.");
+      return;
+    }
+
+    if (!currentUser) {
+      setAuthor(trimmedAuthor);
+    }
+    setContent("");
     setStatusMessage("Đã đăng bài viết mới lên bảng tin.");
   }
 
@@ -72,22 +96,58 @@ function PostComposer({ onCreatePost, defaultAuthor = "" }) {
       </div>
 
       <form className="composer-form" onSubmit={handleSubmit} noValidate>
-        <div className="composer-field">
-          <label className="sr-only" htmlFor="post-author-input">
-            Tên tác giả
-          </label>
-          <input
-            id="post-author-input"
-            type="text"
-            className="composer-input"
-            value={author}
-            maxLength={60}
-            onChange={(event) => {
-              setAuthor(event.target.value);
-              if (error) setError("");
-            }}
-            placeholder="Tên của bạn (vd: Nguyễn Minh Anh)"
-          />
+        <div className="composer-row">
+          <div className="composer-field composer-author-field">
+            {currentUser ? (
+              <div className="composer-signed-author">
+                <span>Đăng với tư cách:</span>
+                <strong>{currentUser.name}</strong>
+              </div>
+            ) : (
+              <>
+                <div className="composer-label-row">
+                  <label htmlFor="post-author-input">Tên của bạn</label>
+                  {onOpenAuth && (
+                    <button
+                      type="button"
+                      className="composer-inline-login"
+                      onClick={() => onOpenAuth("login")}
+                    >
+                      Đăng nhập nhanh
+                    </button>
+                  )}
+                </div>
+                <input
+                  id="post-author-input"
+                  type="text"
+                  className="composer-input"
+                  value={author}
+                  maxLength={60}
+                  onChange={(event) => {
+                    setAuthor(event.target.value);
+                    if (error) setError("");
+                  }}
+                  placeholder="Tên của bạn (vd: Ngô Thanh Tuyền)"
+                />
+              </>
+            )}
+          </div>
+
+          <div className="composer-field composer-topic-field">
+            <label htmlFor="post-topic-select">Chủ đề</label>
+            <select
+              id="post-topic-select"
+              className="composer-input"
+              value={topic}
+              onChange={(event) => setTopic(event.target.value)}
+            >
+              {selectableTopics.map((topicItem) => (
+                <option key={topicItem} value={topicItem}>
+                  {topicItem}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
 
         <div className="composer-field">
@@ -111,31 +171,49 @@ function PostComposer({ onCreatePost, defaultAuthor = "" }) {
 
         <div className="composer-footer">
           <div className="composer-feedback" aria-live="polite">
-            {error ? (
-              <span className="composer-error">{error}</span>
+            {error || sendError ? (
+              <span className="composer-error" role="alert">
+                {error || sendError}
+              </span>
+            ) : sending ? (
+              <span className="composer-hint" role="status">
+                Đang gửi bài viết lên API...
+              </span>
             ) : statusMessage ? (
               <span className="composer-success">{statusMessage}</span>
             ) : (
               <span className="composer-hint">Mẹo: nhấn Ctrl + Enter để đăng nhanh</span>
             )}
           </div>
-          <button type="submit" className="composer-submit-btn">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <path d="m22 2-7 20-4-9-9-4Z" />
-              <path d="M22 2 11 13" />
-            </svg>
-            Đăng bài
-          </button>
+          <div className="composer-action-buttons">
+            {onCancel && (
+              <button
+                type="button"
+                className="composer-cancel-btn"
+                onClick={onCancel}
+                disabled={sending}
+              >
+                Đóng
+              </button>
+            )}
+            <button type="submit" className="composer-submit-btn" disabled={sending}>
+              <svg
+                width="15"
+                height="15"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+              {sending ? "Đang gửi..." : "Đăng bài"}
+            </button>
+          </div>
         </div>
       </form>
     </section>

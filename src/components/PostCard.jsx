@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, useState } from "react";
 import { getInitials } from "../utils/postHelpers";
 import { getHighlightSegments } from "../utils/searchPosts";
 
@@ -15,26 +15,64 @@ function HighlightedText({ text, query }) {
   );
 }
 
-function PostCard({ post, onLike, searchQuery = "" }) {
-  console.log("Render PostCard:", post.id);
+function PostCard({
+  post,
+  onLike,
+  onSave,
+  onDelete,
+  canDelete = false,
+  searchQuery = "",
+  isFocused = false,
+}) {
+  const [expanded, setExpanded] = useState(false);
   const isLiked = Boolean(post.liked);
+  const isSaved = Boolean(post.saved);
+  const isLongPost = post.content.length > 120;
+  const displayedContent =
+    expanded || !isLongPost
+      ? post.content
+      : `${post.content.slice(0, 120)}...`;
 
   return (
-    <article className="post-card">
+    <article
+      id={`post-${post.id}`}
+      className={isFocused ? "post-card is-focused" : "post-card"}
+    >
       <div className="post-meta">
         <div className="post-author">
           <span className="avatar" aria-hidden="true">
             {getInitials(post.author)}
           </span>
-          <strong>
-            <HighlightedText text={post.author} query={searchQuery} />
-          </strong>
+          <div className="post-author-stack">
+            <strong>
+              <HighlightedText text={post.author} query={searchQuery} />
+            </strong>
+            <span className="post-time">{post.time}</span>
+          </div>
         </div>
-        <span className="post-time">{post.time}</span>
+
+        {post.topic && (
+          <span className="post-topic">
+            <HighlightedText text={post.topic} query={searchQuery} />
+          </span>
+        )}
       </div>
+
       <p className="post-content">
-        <HighlightedText text={post.content} query={searchQuery} />
+        <HighlightedText text={displayedContent} query={searchQuery} />
       </p>
+
+      {isLongPost && (
+        <button
+          type="button"
+          className="read-more-btn"
+          aria-expanded={expanded}
+          onClick={() => setExpanded((v) => !v)}
+        >
+          {expanded ? "Thu gọn" : "Xem thêm"}
+        </button>
+      )}
+
       <div className="post-actions">
         <span className={isLiked ? "post-likes is-liked" : "post-likes"}>
           <svg
@@ -52,29 +90,42 @@ function PostCard({ post, onLike, searchQuery = "" }) {
           </svg>
           {post.likes} lượt thích
         </span>
-        <button
-          type="button"
-          className={isLiked ? "like-btn is-liked" : "like-btn"}
-          aria-pressed={isLiked}
-          title={isLiked ? "Nhấn để bỏ thích" : "Thích bài viết"}
-          onClick={() => onLike(post.id)}
-        >
-          <svg
-            width="14"
-            height="14"
-            viewBox="0 0 24 24"
-            fill={isLiked ? "currentColor" : "none"}
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
+
+        <div className="post-action-buttons">
+          {canDelete && onDelete && (
+            <button
+              type="button"
+              className="delete-post-btn"
+              onClick={() => onDelete(post.id)}
+              title="Xóa bài viết"
+              aria-label="Xóa bài viết"
+            >
+              Xóa
+            </button>
+          )}
+
+          {onSave && (
+            <button
+              type="button"
+              className={isSaved ? "save-btn is-saved" : "save-btn"}
+              aria-pressed={isSaved}
+              title={isSaved ? "Bỏ lưu bài viết" : "Lưu bài viết"}
+              onClick={() => onSave(post.id)}
+            >
+              {isSaved ? "Đã lưu" : "Lưu"}
+            </button>
+          )}
+
+          <button
+            type="button"
+            className={isLiked ? "like-btn is-liked" : "like-btn"}
+            aria-pressed={isLiked}
+            title={isLiked ? "Nhấn để bỏ thích" : "Thích bài viết"}
+            onClick={() => onLike(post.id)}
           >
-            <path d="M7 10v12" />
-            <path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z" />
-          </svg>
-          {isLiked ? "Đã thích" : "Thích"}
-        </button>
+            {isLiked ? "Đã thích" : "Thích"} ({post.likes})
+          </button>
+        </div>
       </div>
     </article>
   );
