@@ -7,6 +7,7 @@ import NewsFeed from "./components/NewsFeed";
 import MemberStats from "./components/MemberStats";
 import SidebarWidgets from "./components/SidebarWidgets";
 import AuthModal from "./components/AuthModal";
+import MapView from "./components/MapView";
 import Footer from "./components/Footer";
 import { initialPosts, POST_TOPICS, SUGGESTED_KEYWORDS } from "./data/posts";
 import { getPosts, sendPost } from "./services/postService";
@@ -55,6 +56,9 @@ function App() {
   const [defaultAuthor] = useState(() => loadLastAuthor());
   const [showFeed, setShowFeed] = useState(true);
   const [showForm, setShowForm] = useState(false);
+  const [showMap, setShowMap] = useState(false);
+  const [selectedLocation, setSelectedLocation] = useState(null);
+  const [postLocation, setPostLocation] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedTopic, setSelectedTopic] = useState("Tất cả");
   const [onlyLiked, setOnlyLiked] = useState(false);
@@ -320,7 +324,7 @@ function App() {
     setSavedIds((prev) => prev.filter((savedId) => savedId !== id));
   }
 
-  async function handleCreatePost({ author, topic, content }) {
+  async function handleCreatePost({ author, topic, content, location }) {
     try {
       setSending(true);
       setSendError("");
@@ -335,9 +339,11 @@ function App() {
         content,
         likes: 0,
         isCustom: true,
+        ...(location ? { location: { lng: location.lng, lat: location.lat } } : {}),
       };
       setCustomPosts((prev) => [newPost, ...prev]);
       saveLastAuthor(author);
+      setPostLocation(null);
       setShowForm(false);
       setActiveTab("all");
       setSelectedTopic("Tất cả");
@@ -462,6 +468,8 @@ function App() {
                 defaultAuthor={defaultAuthor}
                 sending={sending}
                 sendError={sendError}
+                attachedLocation={postLocation}
+                onClearAttachedLocation={() => setPostLocation(null)}
               />
             )}
 
@@ -486,6 +494,13 @@ function App() {
               <button
                 type="button"
                 className="toggle-btn"
+                onClick={() => setShowMap((v) => !v)}
+              >
+                {showMap ? "Ẩn bản đồ" : "Hiện bản đồ"}
+              </button>
+              <button
+                type="button"
+                className="toggle-btn"
                 onClick={handleReloadApi}
                 disabled={reloadingApi || loadingApi}
               >
@@ -499,6 +514,40 @@ function App() {
                 {showFeed ? "Ẩn bảng tin" : "Hiện bảng tin"}
               </button>
             </div>
+
+            {showMap && (
+              <section className="map-panel" aria-label="Bản đồ cộng đồng">
+                <div className="map-panel-header">
+                  <h2>Bản đồ cộng đồng Letters Social Mini</h2>
+                  {selectedLocation && (
+                    <button
+                      type="button"
+                      className="map-use-location-btn"
+                      onClick={() => {
+                        setPostLocation(selectedLocation);
+                        setShowForm(true);
+                      }}
+                    >
+                      Sử dụng vị trí này cho bài đăng
+                    </button>
+                  )}
+                </div>
+                <MapView
+                  onLocationChange={setSelectedLocation}
+                  initialLocation={selectedLocation}
+                />
+                {selectedLocation ? (
+                  <p className="map-selected-coords">
+                    Đã chọn: {selectedLocation.lat.toFixed(5)},{" "}
+                    {selectedLocation.lng.toFixed(5)}
+                  </p>
+                ) : (
+                  <p className="map-selected-coords">
+                    Nhấn vào bản đồ để chọn vị trí.
+                  </p>
+                )}
+              </section>
+            )}
 
             {(loadingApi || apiError || localPostsCount > 0 || apiPostsCount > 0) && (
               <div

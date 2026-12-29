@@ -11,6 +11,8 @@ function PostComposer({
   defaultAuthor = "",
   sending = false,
   sendError = "",
+  attachedLocation = null,
+  onClearAttachedLocation,
 }) {
   const selectableTopics = topics.filter((topicItem) => topicItem !== "Tất cả");
   const [author, setAuthor] = useState(defaultAuthor);
@@ -44,6 +46,7 @@ function PostComposer({
       author: trimmedAuthor,
       topic,
       content: trimmedContent,
+      location: attachedLocation,
     });
 
     if (result && !result.ok) {
@@ -168,6 +171,27 @@ function PostComposer({
             placeholder="Chia sẻ ghi chú học tập, câu hỏi hoặc cập nhật hôm nay..."
           />
         </div>
+
+        {attachedLocation && (
+          <div className="composer-location-pill">
+            <span>
+              Vị trí đính kèm:{" "}
+              <strong>
+                {Number(attachedLocation.lat).toFixed(5)},{" "}
+                {Number(attachedLocation.lng).toFixed(5)}
+              </strong>
+            </span>
+            {onClearAttachedLocation && (
+              <button
+                type="button"
+                className="composer-location-remove"
+                onClick={onClearAttachedLocation}
+              >
+                Gỡ vị trí
+              </button>
+            )}
+          </div>
+        )}
 
         <div className="composer-footer">
           <div className="composer-feedback" aria-live="polite">

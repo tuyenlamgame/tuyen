@@ -62,6 +62,43 @@ function PostCard({
         <HighlightedText text={displayedContent} query={searchQuery} />
       </p>
 
+      {post.location &&
+        Number.isFinite(Number(post.location.lat)) &&
+        Number.isFinite(Number(post.location.lng)) && (
+          <div className="post-location-tag">
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+              <circle cx="12" cy="10" r="3" />
+            </svg>
+            <span>
+              Có vị trí đính kèm:{" "}
+              <strong>
+                {Number(post.location.lat).toFixed(5)},{" "}
+                {Number(post.location.lng).toFixed(5)}
+              </strong>
+            </span>
+            <a
+              href={`https://www.google.com/maps?q=${encodeURIComponent(
+                `${post.location.lat},${post.location.lng}`
+              )}`}
+              target="_blank"
+              rel="noreferrer"
+            >
+              Xem bản đồ ↗
+            </a>
+          </div>
+        )}
+
       {isLongPost && (
         <button
           type="button"

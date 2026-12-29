@@ -2325,3 +2325,156 @@ body {
   .moon-disc { width: 92px; height: 92px; right: 6%; top: -18px; }
   .header { padding: 34px 16px 28px; }
 }
+
+/* Mapbox Panel & Post Location Attachment (Buổi 9) */
+.toolbar {
+  flex-wrap: wrap;
+}
+
+.map-panel {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--accent-gold);
+  padding: 18px;
+  border-radius: 12px;
+  margin: 18px 0;
+  box-shadow: var(--shadow-card);
+}
+
+.map-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.map-panel h2 {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.map-use-location-btn {
+  background: linear-gradient(135deg, #ffd166 0%, #e6a42b 100%);
+  color: #2c1d14;
+  border: 1px solid #e0a634;
+  padding: 6px 12px;
+  font-size: 0.78125rem;
+  font-weight: 600;
+  border-radius: 999px;
+}
+
+.map-use-location-btn:hover {
+  background: linear-gradient(135deg, #ffe08a 0%, #f0a828 100%);
+}
+
+.map-container {
+  width: 100%;
+  height: 360px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.map-selected-coords {
+  margin: 10px 0 0;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.map-missing-token {
+  padding: 16px;
+  border-radius: 10px;
+  background: #fff8e6;
+  border: 1px dashed #e0a634;
+  color: var(--ink-body);
+}
+
+.map-missing-token p[role="alert"] {
+  margin: 0 0 6px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.map-missing-hint {
+  margin: 0 0 12px;
+  font-size: 0.84rem;
+  color: var(--ink-muted);
+}
+
+.map-missing-hint code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: #fef3c7;
+  color: #7c231c;
+  font-size: 0.8rem;
+}
+
+.map-fallback-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.composer-location-pill {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  background: #fef3c7;
+  border: 1px solid #f0cf80;
+  font-size: 0.8125rem;
+  color: #7c231c;
+}
+
+.composer-location-remove {
+  padding: 3px 9px;
+  min-height: 26px;
+  font-size: 0.74rem;
+  background: #fffdf9;
+  color: var(--accent);
+  border: 1px solid #e6c6a2;
+  border-radius: 999px;
+}
+
+.composer-location-remove:hover {
+  background: #fdeae8;
+}
+
+.post-location-tag {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: #fff8e6;
+  border: 1px solid #edd19a;
+  font-size: 0.78rem;
+  color: #7c231c;
+}
+
+.post-location-tag a {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 2px;
+}
+
+.post-location-tag a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .map-container {
+    height: 280px;
+  }
+}
