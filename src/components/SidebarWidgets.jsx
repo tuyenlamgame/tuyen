@@ -78,6 +78,20 @@ function SidebarWidgets({
 
               {userLocation ? (
                 <div className="my-geo-box">
+                  <div className="my-geo-map-frame">
+                    <iframe
+                      title={`Bản đồ vị trí của ${currentUser.name}`}
+                      className="my-geo-map-iframe"
+                      loading="lazy"
+                      src={`https://www.openstreetmap.org/export/embed.html?bbox=${encodeURIComponent(
+                        `${userLocation.lng - 0.008},${userLocation.lat - 0.005},${
+                          userLocation.lng + 0.008
+                        },${userLocation.lat + 0.005}`
+                      )}&layer=mapnik&marker=${encodeURIComponent(
+                        `${userLocation.lat},${userLocation.lng}`
+                      )}`}
+                    />
+                  </div>
                   <p className="my-geo-address">
                     {userLocation.address || "Đã lưu tọa độ GPS"}
                   </p>

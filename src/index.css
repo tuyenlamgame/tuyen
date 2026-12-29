@@ -2162,11 +2162,27 @@ body {
 .my-geo-box {
   padding: 8px 10px;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.82);
+  background: rgba(255, 255, 255, 0.88);
   border: 1px solid #ebd8ba;
   display: flex;
   flex-direction: column;
-  gap: 3px;
+  gap: 5px;
+}
+
+.my-geo-map-frame {
+  width: 100%;
+  height: 168px;
+  border-radius: 7px;
+  overflow: hidden;
+  border: 1px solid #e2c285;
+  background: #f3ece0;
+}
+
+.my-geo-map-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 
 .my-geo-address {
@@ -2333,6 +2349,10 @@ body {
 /* Mapbox Panel & Post Location Attachment (Buổi 9) */
 .toolbar {
   flex-wrap: wrap;
+}
+
+.toolbar .search-box {
+  flex: 1 1 240px;
 }
 
 .map-panel {
