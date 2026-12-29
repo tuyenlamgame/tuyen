@@ -1,16 +1,16 @@
 import { getInitials } from "../utils/postHelpers";
 
-function MemberStats({ members, selectedMemberKey, onSelectMember }) {
+function MemberStats({ members, selectedMemberKey, currentUserKey = "", onSelectMember }) {
   const maxPosts = members.reduce(
     (max, member) => Math.max(max, member.postCount),
     1
   );
 
   return (
-    <section className="panel-card" aria-label="Thống kê thành viên">
+    <section className="panel-card" aria-label="Bảng xếp hạng thành viên">
       <div className="panel-header">
         <div>
-          <h2>Thống kê thành viên</h2>
+          <h2>Bảng xếp hạng</h2>
           <p className="panel-subtitle">
             {selectedMemberKey
               ? "Đang lọc theo thành viên đã chọn"
@@ -31,25 +31,38 @@ function MemberStats({ members, selectedMemberKey, onSelectMember }) {
       </div>
 
       <ul className="member-list">
-        {members.map((member) => {
+        {members.map((member, index) => {
           const isSelected = selectedMemberKey === member.key;
+          const isCurrentUser = Boolean(currentUserKey && member.key === currentUserKey);
           const barWidth = `${Math.round((member.postCount / maxPosts) * 100)}%`;
 
           return (
             <li key={member.key}>
               <button
                 type="button"
-                className={isSelected ? "member-row is-active" : "member-row"}
+                className={[
+                  "member-row",
+                  isSelected ? "is-active" : "",
+                  isCurrentUser ? "is-me" : "",
+                ]
+                  .filter(Boolean)
+                  .join(" ")}
                 onClick={() => onSelectMember(isSelected ? null : member)}
                 aria-pressed={isSelected}
               >
                 <div className="member-row-top">
                   <span className="member-info">
+                    <span className="member-rank-num" aria-label={`Hạng ${index + 1}`}>
+                      #{index + 1}
+                    </span>
                     <span className="avatar avatar-sm" aria-hidden="true">
                       {getInitials(member.author)}
                     </span>
                     <span className="member-text">
-                      <strong className="member-name">{member.author}</strong>
+                      <strong className="member-name">
+                        {member.author}
+                        {isCurrentUser && <span className="member-you-tag">Bạn</span>}
+                      </strong>
                       <span className="member-likes">
                         {member.totalLikes} lượt thích
                       </span>

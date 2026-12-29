@@ -6,6 +6,7 @@ const SAVED_IDS_KEY = "letters_social_saved_ids_v1";
 const LAST_AUTHOR_KEY = "letters_social_last_author_v1";
 const USERS_KEY = "letters_social_users_v1";
 const SESSION_KEY = "letters_social_session_v1";
+const USER_LOCATIONS_KEY = "letters_social_user_locations_v1";
 
 function canUseStorage() {
   return typeof window !== "undefined" && typeof window.localStorage !== "undefined";
@@ -114,4 +115,15 @@ export function saveSessionUser(user) {
   } catch {
     // Bỏ qua lỗi storage
   }
+}
+
+export function loadUserLocations() {
+  const parsed = readJson(USER_LOCATIONS_KEY, {});
+  return parsed && typeof parsed === "object" && !Array.isArray(parsed)
+    ? parsed
+    : {};
+}
+
+export function saveUserLocations(locations) {
+  writeJson(USER_LOCATIONS_KEY, locations);
 }

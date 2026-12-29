@@ -60,7 +60,7 @@ function Footer() {
       <div className="footer-inner">
         <div className="footer-top-row">
           <p>
-            © 2026 | Letters Social Mini · Lớp Ứng dụng Web
+            © 2026 | Letters Social Mini · Đêm Hội Trăng Rằm · Lớp Ứng dụng Web
             {feedbackCount > 0 ? ` · ${feedbackCount} góp ý` : ""}
           </p>
           <button

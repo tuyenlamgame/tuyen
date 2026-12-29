@@ -24,14 +24,17 @@ import {
   loadLikedIds,
   loadSavedIds,
   loadSessionUser,
+  loadUserLocations,
   loadUsers,
   saveCustomPosts,
   saveLastAuthor,
   saveLikedIds,
   saveSavedIds,
   saveSessionUser,
+  saveUserLocations,
   saveUsers,
 } from "./utils/postStorage";
+import { getUserRankInfo, requestCurrentLocation } from "./utils/locationHelpers";
 
 function App() {
   const [customPosts, setCustomPosts] = useState(() => loadCustomPosts());
@@ -45,6 +48,9 @@ function App() {
   const [savedIds, setSavedIds] = useState(() => loadSavedIds());
   const [users, setUsers] = useState(() => loadUsers());
   const [currentUser, setCurrentUser] = useState(() => loadSessionUser());
+  const [userLocations, setUserLocations] = useState(() => loadUserLocations());
+  const [locating, setLocating] = useState(false);
+  const [locationError, setLocationError] = useState("");
   const [authModalMode, setAuthModalMode] = useState(null);
   const [defaultAuthor] = useState(() => loadLastAuthor());
   const [showFeed, setShowFeed] = useState(true);
@@ -77,6 +83,10 @@ function App() {
   useEffect(() => {
     saveSessionUser(currentUser);
   }, [currentUser]);
+
+  useEffect(() => {
+    saveUserLocations(userLocations);
+  }, [userLocations]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -170,6 +180,23 @@ function App() {
   const members = useMemo(() => computeMemberStats(posts), [posts]);
   const topPosts = useMemo(() => getTopPosts(posts, 4), [posts]);
 
+  const myRankInfo = useMemo(
+    () => getUserRankInfo(members, currentUser),
+    [members, currentUser]
+  );
+
+  const currentUserKey = currentUser
+    ? currentUser.name.trim().toLowerCase()
+    : "";
+
+  const currentUserLocationKey = currentUser?.email
+    ? currentUser.email.trim().toLowerCase()
+    : "";
+
+  const currentUserLocation = currentUserLocationKey
+    ? userLocations[currentUserLocationKey] || null
+    : null;
+
   const myPostsCount = useMemo(() => {
     if (!currentUser) return 0;
     const normName = normalizeText(currentUser.name);
@@ -241,6 +268,34 @@ function App() {
 
   function handleLogout() {
     setCurrentUser(null);
+    setLocationError("");
+  }
+
+  async function handleLocateMe() {
+    if (!currentUserLocationKey || locating) return;
+    try {
+      setLocating(true);
+      setLocationError("");
+      const loc = await requestCurrentLocation();
+      setUserLocations((prev) => ({
+        ...prev,
+        [currentUserLocationKey]: loc,
+      }));
+    } catch (err) {
+      setLocationError(err.message || "Không thể lấy vị trí hiện tại.");
+    } finally {
+      setLocating(false);
+    }
+  }
+
+  function handleClearLocation() {
+    if (!currentUserLocationKey) return;
+    setUserLocations((prev) => {
+      const next = { ...prev };
+      delete next[currentUserLocationKey];
+      return next;
+    });
+    setLocationError("");
   }
 
   function handleLike(id) {
@@ -357,13 +412,14 @@ function App() {
   }
 
   useEffect(() => {
-    document.title = `Letters Social - ${posts.length} bài viết`;
+    document.title = `Letters Social · Đêm Hội Trăng Rằm (${posts.length} bài viết)`;
   }, [posts.length]);
 
   return (
     <div className="app-shell">
       <Header
         currentUser={currentUser}
+        myRankInfo={myRankInfo}
         onOpenAuth={setAuthModalMode}
         onLogout={handleLogout}
       />
@@ -580,6 +636,12 @@ function App() {
             <SidebarWidgets
               currentUser={currentUser}
               myPostsCount={myPostsCount}
+              myRankInfo={myRankInfo}
+              userLocation={currentUserLocation}
+              locating={locating}
+              locationError={locationError}
+              onLocateMe={handleLocateMe}
+              onClearLocation={handleClearLocation}
               onOpenAuth={setAuthModalMode}
               onLogout={handleLogout}
               onSelectMyPosts={handleSelectMyPosts}
@@ -596,6 +658,7 @@ function App() {
             <MemberStats
               members={members}
               selectedMemberKey={selectedMemberKey}
+              currentUserKey={currentUserKey}
               onSelectMember={handleSelectMember}
             />
           </aside>

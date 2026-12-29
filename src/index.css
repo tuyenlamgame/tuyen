@@ -1,18 +1,20 @@
 :root {
-  --bg-page: #f7f5f0;
-  --bg-surface: #ffffff;
-  --bg-footer: #efece5;
-  --bg-avatar: #eef2f6;
-  --ink-primary: #1c1917;
-  --ink-body: #292524;
-  --ink-muted: #57534e;
-  --accent: #1e3a5f;
-  --accent-hover: #162c49;
-  --accent-gold: #c5a880;
-  --border: #e5dfd5;
-  --border-subtle: #efece6;
-  --shadow-card: 0 1px 2px rgba(28, 25, 23, 0.04), 0 6px 18px rgba(28, 25, 23, 0.04);
-  --shadow-card-hover: 0 2px 6px rgba(28, 25, 23, 0.06), 0 10px 24px rgba(28, 25, 23, 0.06);
+  --bg-page: #fdf6e9;
+  --bg-surface: #fffdf9;
+  --bg-footer: #1c1738;
+  --bg-avatar: #fdf0d5;
+  --ink-primary: #2c1d14;
+  --ink-body: #3c2a1e;
+  --ink-muted: #705849;
+  --accent: #a62c24;
+  --accent-hover: #87211b;
+  --accent-gold: #e0a634;
+  --accent-moon: #f7c948;
+  --accent-night: #1d1842;
+  --border: #ecd9bc;
+  --border-subtle: #f4e8d3;
+  --shadow-card: 0 2px 6px rgba(133, 82, 22, 0.06), 0 10px 26px rgba(29, 24, 66, 0.05);
+  --shadow-card-hover: 0 4px 12px rgba(166, 44, 36, 0.09), 0 14px 30px rgba(224, 166, 52, 0.14);
   --font-serif: "Lora", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -1768,8 +1770,11 @@ button:focus-visible {
   .composer-input,
   .composer-textarea,
   .post-card,
-  .feed {
-    animation: none;
+  .feed,
+  .lantern-svg,
+  .star,
+  .moon-disc {
+    animation: none !important;
     transition: none;
   }
 
@@ -1777,4 +1782,546 @@ button:focus-visible {
   button:active {
     transform: none;
   }
+}
+
+/* =====================================================================
+   Mid-Autumn Festival (Tết Trung Thu) Theme & My Position Card Styles
+   ===================================================================== */
+
+body {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 88% 4%, rgba(247, 201, 72, 0.18) 0%, transparent 32%),
+    radial-gradient(circle at 12% 16%, rgba(166, 44, 36, 0.06) 0%, transparent 28%),
+    radial-gradient(circle at 50% 100%, rgba(224, 166, 52, 0.12) 0%, transparent 45%);
+  background-attachment: fixed;
+}
+
+/* Night-sky masthead header with moon, stars, clouds & lanterns */
+.header {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #131230 0%, #241b4e 48%, #471d33 100%);
+  border-bottom: 4px solid var(--accent-moon);
+  padding: 42px 20px 36px;
+  box-shadow: 0 8px 28px rgba(19, 18, 48, 0.25);
+}
+
+.header-sky-decor {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.moon-disc {
+  position: absolute;
+  top: -24px;
+  right: 12%;
+  width: 132px;
+  height: 132px;
+  border-radius: 999px;
+  background: radial-gradient(circle at 38% 36%, #fff9db 0%, #ffd452 46%, #f0a828 100%);
+  box-shadow:
+    0 0 36px rgba(255, 212, 82, 0.65),
+    0 0 80px rgba(240, 168, 40, 0.35);
+  opacity: 0.92;
+  animation: moonPulse 6s ease-in-out infinite;
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: #fff3b0;
+  box-shadow: 0 0 8px #ffe066;
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.star-1 { top: 22%; left: 16%; }
+.star-2 { top: 36%; left: 42%; width: 3px; height: 3px; animation-delay: 0.8s; }
+.star-3 { top: 18%; left: 62%; animation-delay: 1.4s; }
+.star-4 { top: 62%; left: 28%; width: 3px; height: 3px; animation-delay: 2.1s; }
+.star-5 { top: 55%; right: 26%; animation-delay: 0.5s; }
+
+.cloud {
+  position: absolute;
+  bottom: -10px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(255, 232, 179, 0.12);
+  filter: blur(1px);
+}
+
+.cloud-left {
+  left: -24px;
+  width: 190px;
+}
+
+.cloud-right {
+  right: 4%;
+  width: 240px;
+  bottom: -6px;
+}
+
+.lantern-svg {
+  position: absolute;
+  top: -4px;
+  transform-origin: top center;
+  filter: drop-shadow(0 6px 14px rgba(230, 57, 70, 0.4));
+}
+
+.lantern-left {
+  left: 18px;
+  animation: lanternSway 4.8s ease-in-out infinite;
+}
+
+.lantern-right {
+  right: 18px;
+  animation: lanternSway 5.4s ease-in-out infinite reverse;
+}
+
+.header-inner {
+  position: relative;
+  z-index: 2;
+}
+
+.festival-badge {
+  display: inline-block;
+  margin-bottom: 8px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(247, 201, 72, 0.18);
+  border: 1px solid rgba(247, 201, 72, 0.55);
+  color: #ffe89e;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.header h1 {
+  color: #fff9e6;
+  text-shadow: 0 2px 12px rgba(247, 201, 72, 0.25);
+}
+
+.header-rule {
+  background: linear-gradient(90deg, var(--accent-moon), transparent);
+  width: 96px;
+  height: 2px;
+}
+
+.header p {
+  color: #f3e4c3;
+}
+
+.header-login-btn {
+  background: linear-gradient(135deg, #ffd166 0%, #f0a828 100%);
+  color: #2c1d14;
+  border: 1px solid #ffe08a;
+  box-shadow: 0 2px 10px rgba(240, 168, 40, 0.35);
+}
+
+.header-login-btn:hover {
+  background: linear-gradient(135deg, #ffe08a 0%, #f5b041 100%);
+  border-color: #fff0b8;
+}
+
+.header-register-btn {
+  background: rgba(255, 249, 230, 0.12);
+  color: #fff9e6;
+  border: 1px solid rgba(247, 201, 72, 0.45);
+}
+
+.header-register-btn:hover {
+  background: rgba(247, 201, 72, 0.22);
+}
+
+.header-user-pill {
+  background: rgba(29, 24, 66, 0.65);
+  border: 1px solid rgba(247, 201, 72, 0.5);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  padding: 5px 10px 5px 6px;
+}
+
+.header-user-avatar {
+  background: linear-gradient(135deg, #ffd166, #e0a634);
+  color: #2c1d14;
+}
+
+.header-user-meta {
+  display: inline-flex;
+  flex-direction: column;
+  text-align: left;
+  line-height: 1.2;
+}
+
+.header-user-rank {
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: #ffd166;
+}
+
+.header-logout-btn {
+  background: rgba(166, 44, 36, 0.55);
+  border-color: rgba(255, 209, 102, 0.35);
+}
+
+.header-logout-btn:hover {
+  background: #ffd166;
+  color: #2c1d14;
+}
+
+/* Warm festive cards & accents */
+.stat-card {
+  border-color: var(--border);
+  background: linear-gradient(180deg, #fffdf9 0%, #fff8eb 100%);
+}
+
+.stat-card-action:hover {
+  border-color: var(--accent-gold);
+  background: #fff5df;
+}
+
+.stat-card-action.is-active {
+  border-color: var(--accent);
+  background: #fdf0ed;
+  box-shadow: 0 0 0 2px rgba(166, 44, 36, 0.14);
+}
+
+.stat-icon {
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+  border-color: #f3d078;
+  color: var(--accent);
+}
+
+.avatar {
+  background: linear-gradient(135deg, #fff0c2 0%, #f6d58e 100%);
+  border-color: #e3b95c;
+  color: #7c231c;
+}
+
+.avatar-moon {
+  background: linear-gradient(135deg, #ffd166 0%, #f0a828 100%);
+  border-color: #d9941e;
+  color: #2c1d14;
+}
+
+.post-topic {
+  background: #fef3c7;
+  border-color: #f2cf7c;
+  color: #8f3b11;
+}
+
+.post-card.is-focused {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(224, 166, 52, 0.32);
+}
+
+.like-btn {
+  background: #fff9ed;
+  color: var(--accent);
+  border-color: #e6c6a2;
+}
+
+.like-btn.is-liked {
+  background: #fdeae8;
+  color: var(--accent);
+  border-color: #e4b1ac;
+}
+
+.save-btn.is-saved {
+  background: #fef3c7;
+  color: #8f3b11;
+  border-color: #e8c16b;
+}
+
+.filter-chip {
+  background: #fef3c7;
+  color: #8f3b11;
+  border-color: #f0cf80;
+}
+
+.filter-chip:hover {
+  background: #fde68a;
+  border-color: #e0a634;
+}
+
+.search-highlight {
+  background: rgba(247, 201, 72, 0.42);
+}
+
+.composer-input:focus,
+.composer-textarea:focus,
+.search-box:focus-within {
+  border-color: var(--accent-gold);
+  box-shadow: 0 0 0 3px rgba(224, 166, 52, 0.22);
+}
+
+.toggle-form-btn.is-open,
+.panel-reset-btn,
+.panel-action-btn,
+.empty-reset-btn,
+.read-more-btn {
+  background: #fff9ed;
+  border-color: #e6cfb0;
+  color: var(--accent);
+}
+
+.toggle-form-btn.is-open:hover,
+.panel-reset-btn:hover,
+.panel-action-btn:hover,
+.empty-reset-btn:hover,
+.read-more-btn:hover {
+  background: #fef0d2;
+  border-color: var(--accent-gold);
+  color: var(--accent-hover);
+}
+
+.panel-badge {
+  background: #fef3c7;
+  color: #8f3b11;
+  border-color: #f0cf80;
+}
+
+.feed-tab:hover,
+.keyword-chip:hover {
+  border-color: var(--accent-gold);
+  color: var(--accent);
+  background: #fff8e7;
+}
+
+.keyword-chip.is-active,
+.feed-tab.is-active {
+  background: linear-gradient(135deg, #b5332a 0%, #8e231c 100%);
+  border-color: #8e231c;
+  color: #fff9ed;
+}
+
+/* My Position Card inside Account Sidebar */
+.account-panel {
+  border-top: 3px solid var(--accent-gold);
+}
+
+.my-position-card {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, #fff8e6 0%, #fdf0ed 100%);
+  border: 1px solid #ecd1a2;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.my-position-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.my-position-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.rank-pill {
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd166 0%, #e6a42b 100%);
+  color: #2c1d14;
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.rank-pill.is-unranked {
+  background: #efe3cf;
+  color: var(--ink-muted);
+}
+
+.my-rank-summary {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--ink-body);
+  font-variant-numeric: tabular-nums;
+}
+
+.my-geo-box {
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.82);
+  border: 1px solid #ebd8ba;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.my-geo-address {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--ink-primary);
+  line-height: 1.35;
+}
+
+.my-geo-coords {
+  margin: 0;
+  font-size: 0.73rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.my-geo-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.7rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
+.my-geo-map-link {
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.my-geo-map-link:hover {
+  text-decoration: underline;
+}
+
+.my-geo-empty {
+  margin: 0;
+  font-size: 0.76rem;
+  color: var(--ink-muted);
+  font-style: italic;
+}
+
+.my-geo-error {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 6px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  color: #b91c1c;
+  font-size: 0.74rem;
+}
+
+.my-geo-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Ranked Member Stats */
+.member-rank-num {
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  min-width: 22px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+.member-row.is-me {
+  background: linear-gradient(90deg, #fff6dc 0%, #fffdf8 100%);
+  border-color: #e6b85c;
+}
+
+.member-row.is-active {
+  background: #fdf0ed;
+  border-color: var(--accent);
+}
+
+.member-you-tag {
+  margin-left: 6px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff9e6;
+  font-size: 0.65rem;
+  font-weight: 600;
+  vertical-align: middle;
+}
+
+.member-count {
+  background: #fef3c7;
+  color: #8f3b11;
+}
+
+/* Deep night footer */
+.footer {
+  background: linear-gradient(135deg, #161436 0%, #2a1d4f 60%, #441c31 100%);
+  border-top: 3px solid var(--accent-moon);
+  color: #f3e4c3;
+  padding: 22px 16px;
+}
+
+.footer-top-btn {
+  background: rgba(247, 201, 72, 0.16);
+  color: #ffe89e;
+  border: 1px solid rgba(247, 201, 72, 0.48);
+}
+
+.footer-top-btn:hover {
+  background: var(--accent-moon);
+  color: #2c1d14;
+  border-color: var(--accent-moon);
+}
+
+.footer-feedback-input {
+  background: rgba(255, 253, 249, 0.96);
+  border-color: rgba(247, 201, 72, 0.4);
+}
+
+.footer-feedback-btn {
+  background: linear-gradient(135deg, #ffd166 0%, #e6a42b 100%);
+  color: #2c1d14;
+  border-color: #ffe08a;
+  font-weight: 600;
+}
+
+.footer-feedback-btn:hover {
+  background: linear-gradient(135deg, #ffe08a 0%, #f0a828 100%);
+}
+
+.footer-feedback-status.is-success {
+  color: #fde68a;
+}
+
+.footer-feedback-status.is-error {
+  color: #fecaca;
+}
+
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
+
+@keyframes moonPulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.03); }
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.25); }
+}
+
+@media (max-width: 720px) {
+  .lantern-left { left: 4px; width: 34px; height: 68px; }
+  .lantern-right { right: 4px; width: 34px; height: 68px; }
+  .moon-disc { width: 92px; height: 92px; right: 6%; top: -18px; }
+  .header { padding: 34px 16px 28px; }
 }
