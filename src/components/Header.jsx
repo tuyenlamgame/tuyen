@@ -49,19 +49,67 @@ function LanternSvg({ className = "" }) {
   );
 }
 
+function StarLanternSvg({ className = "" }) {
+  return (
+    <svg
+      className={`star-lantern-svg ${className}`}
+      width="54"
+      height="78"
+      viewBox="0 0 54 78"
+      fill="none"
+      aria-hidden="true"
+    >
+      <line x1="27" y1="0" x2="27" y2="12" stroke="#FFD54F" strokeWidth="1.8" />
+      <polygon
+        points="27,10 32.5,24 47,25 35.8,34 39.2,49 27,40.5 14.8,49 18.2,34 7,25 21.5,24"
+        fill="url(#starLanternFill)"
+        stroke="#FFE082"
+        strokeWidth="1.8"
+        strokeLinejoin="round"
+      />
+      <circle cx="27" cy="30" r="6" fill="#FFF8E1" opacity="0.88" />
+      <circle cx="27" cy="30" r="2.8" fill="#B42318" opacity="0.8" />
+      <line x1="27" y1="44" x2="27" y2="72" stroke="#FFD54F" strokeWidth="1.8" />
+      <line x1="23" y1="47" x2="21" y2="68" stroke="#F4B400" strokeWidth="1.3" />
+      <line x1="31" y1="47" x2="33" y2="68" stroke="#F4B400" strokeWidth="1.3" />
+      <defs>
+        <radialGradient
+          id="starLanternFill"
+          cx="0"
+          cy="0"
+          r="1"
+          gradientUnits="userSpaceOnUse"
+          gradientTransform="translate(27 30) rotate(90) scale(20)"
+        >
+          <stop stopColor="#FFE082" />
+          <stop offset="0.55" stopColor="#D93829" />
+          <stop offset="1" stopColor="#8F1912" />
+        </radialGradient>
+      </defs>
+    </svg>
+  );
+}
+
 function Header({ currentUser, myRankInfo, onOpenAuth, onLogout }) {
   return (
     <header className="header">
       <div className="header-sky-decor" aria-hidden="true">
-        <span className="moon-disc" />
+        <span className="moon-disc">
+          <span className="moon-crater moon-crater-1" />
+          <span className="moon-crater moon-crater-2" />
+          <span className="moon-crater moon-crater-3" />
+        </span>
         <span className="star star-1" />
         <span className="star star-2" />
         <span className="star star-3" />
         <span className="star star-4" />
         <span className="star star-5" />
+        <span className="star star-6" />
         <span className="cloud cloud-left" />
         <span className="cloud cloud-right" />
         <LanternSvg className="lantern-left" />
+        <StarLanternSvg className="star-lantern-left" />
+        <StarLanternSvg className="star-lantern-right" />
         <LanternSvg className="lantern-right" />
       </div>
 
@@ -117,6 +165,18 @@ function Header({ currentUser, myRankInfo, onOpenAuth, onLogout }) {
           )}
         </div>
       </div>
+
+      <svg
+        className="header-wave-divider"
+        viewBox="0 0 1440 36"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+      >
+        <path
+          d="M0,18 C120,36 240,0 360,18 C480,36 600,0 720,18 C840,36 960,0 1080,18 C1200,36 1320,0 1440,18 L1440,36 L0,36 Z"
+          fill="#FBF2DF"
+        />
+      </svg>
     </header>
   );
 }

@@ -1,20 +1,24 @@
 :root {
-  --bg-page: #fdf6e9;
-  --bg-surface: #fffdf9;
-  --bg-footer: #1c1738;
-  --bg-avatar: #fdf0d5;
-  --ink-primary: #2c1d14;
-  --ink-body: #3c2a1e;
-  --ink-muted: #705849;
-  --accent: #a62c24;
-  --accent-hover: #87211b;
-  --accent-gold: #e0a634;
-  --accent-moon: #f7c948;
-  --accent-night: #1d1842;
-  --border: #ecd9bc;
-  --border-subtle: #f4e8d3;
-  --shadow-card: 0 2px 6px rgba(133, 82, 22, 0.06), 0 10px 26px rgba(29, 24, 66, 0.05);
-  --shadow-card-hover: 0 4px 12px rgba(166, 44, 36, 0.09), 0 14px 30px rgba(224, 166, 52, 0.14);
+  /* Mid-Autumn Festival: Lacquer Night, Full Moon Gold & Lantern Vermilion (60-30-10) */
+  --bg-page: #fbf2df;
+  --bg-surface: #fffdf7;
+  --bg-surface-warm: #fff5dc;
+  --bg-footer: #181438;
+  --bg-avatar: #fce9b8;
+  --ink-primary: #231510;
+  --ink-body: #3b261b;
+  --ink-muted: #63483a;
+  --accent: #b42318;
+  --accent-hover: #8f1912;
+  --accent-gold: #e5a100;
+  --accent-moon: #ffd54f;
+  --accent-night: #1e1b4b;
+  --accent-jade: #0f766e;
+  --accent-lotus: #9d174d;
+  --border: #e2c285;
+  --border-subtle: #f1dfb9;
+  --shadow-card: 0 2px 6px rgba(35, 21, 16, 0.06), 0 10px 24px rgba(180, 114, 18, 0.09);
+  --shadow-card-hover: 0 6px 14px rgba(180, 35, 24, 0.1), 0 16px 32px rgba(229, 161, 0, 0.18);
   --font-serif: "Lora", Georgia, "Times New Roman", serif;
   --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
@@ -2476,5 +2480,259 @@ body {
 @media (max-width: 600px) {
   .map-container {
     height: 280px;
+  }
+}
+
+/* =====================================================================
+   giaodien Colorize + Polish Pass — Mid-Autumn Lacquer & Moonlit Gold
+   ===================================================================== */
+
+body {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 90% 8%, rgba(255, 213, 79, 0.28) 0%, transparent 34%),
+    radial-gradient(circle at 8% 24%, rgba(180, 35, 24, 0.09) 0%, transparent 30%),
+    radial-gradient(circle at 84% 72%, rgba(30, 27, 75, 0.06) 0%, transparent 34%),
+    radial-gradient(rgba(180, 114, 18, 0.09) 1px, transparent 1px);
+  background-size: auto, auto, auto, 26px 26px;
+}
+
+.header {
+  background:
+    radial-gradient(circle at 84% 22%, rgba(255, 213, 79, 0.24) 0%, transparent 30%),
+    linear-gradient(125deg, #0f1733 0%, #1e1b4b 46%, #4c1227 100%);
+  border-bottom: none;
+  padding: 46px 20px 58px;
+}
+
+.header-wave-divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 36px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+.moon-disc {
+  top: -18px;
+  right: 11%;
+  width: 138px;
+  height: 138px;
+  background: radial-gradient(circle at 36% 34%, #fffbe6 0%, #ffe066 44%, #f4b400 84%, #d98a00 100%);
+  box-shadow:
+    0 0 38px rgba(255, 213, 79, 0.72),
+    0 0 96px rgba(244, 180, 0, 0.42),
+    inset -14px -12px 24px rgba(180, 100, 0, 0.2);
+}
+
+.moon-crater {
+  position: absolute;
+  border-radius: 999px;
+  background: rgba(196, 128, 12, 0.18);
+}
+
+.moon-crater-1 { width: 22px; height: 22px; top: 38px; left: 34px; }
+.moon-crater-2 { width: 14px; height: 14px; top: 68px; left: 66px; }
+.moon-crater-3 { width: 10px; height: 10px; top: 30px; left: 78px; }
+
+.star-6 { top: 44%; right: 34%; width: 3.5px; height: 3.5px; animation-delay: 1.7s; }
+
+.star-lantern-svg {
+  position: absolute;
+  top: -2px;
+  transform-origin: top center;
+  filter: drop-shadow(0 6px 16px rgba(255, 196, 61, 0.42));
+}
+
+.star-lantern-left {
+  left: 72px;
+  animation: lanternSway 5.8s ease-in-out infinite 0.6s;
+}
+
+.star-lantern-right {
+  right: 72px;
+  animation: lanternSway 5.2s ease-in-out infinite reverse 0.4s;
+}
+
+.festival-badge {
+  background: rgba(255, 213, 79, 0.22);
+  border: 1px solid rgba(255, 213, 79, 0.72);
+  color: #fff3b0;
+  box-shadow: 0 2px 10px rgba(244, 180, 0, 0.2);
+}
+
+/* Jewel-toned Overview Stat Cards (4 distinct festive colors) */
+.overview-grid .stat-card:nth-child(1) {
+  border-top: 3px solid #1e1b4b;
+}
+.overview-grid .stat-card:nth-child(1) .stat-icon {
+  background: #e0e7ff;
+  border-color: #a5b4fc;
+  color: #1e1b4b;
+}
+
+.overview-grid .stat-card:nth-child(2) {
+  border-top: 3px solid #b42318;
+}
+.overview-grid .stat-card:nth-child(2) .stat-icon {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #b42318;
+}
+
+.overview-grid .stat-card:nth-child(3) {
+  border-top: 3px solid #e5a100;
+}
+.overview-grid .stat-card:nth-child(3) .stat-icon {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #92400e;
+}
+
+.overview-grid .stat-card:nth-child(4) {
+  border-top: 3px solid #0f766e;
+}
+.overview-grid .stat-card:nth-child(4) .stat-icon {
+  background: #ccfbf1;
+  border-color: #5eead4;
+  color: #0f766e;
+}
+
+/* Tactile Parchment Cards with Antique Gold Trim */
+.post-card {
+  background: linear-gradient(180deg, #fffdf7 0%, #fffaf0 100%);
+  border: 1px solid #e4c78d;
+  border-left: 4px solid var(--accent-gold);
+}
+
+.post-card:hover {
+  border-color: #d49b24;
+  border-left-color: var(--accent);
+}
+
+.panel-card {
+  background: linear-gradient(180deg, #fffdf7 0%, #fff7e6 100%);
+  border: 1px solid #e4c78d;
+}
+
+.composer-toggle-bar {
+  background: linear-gradient(135deg, #fff8e6 0%, #fdf0ed 100%);
+  border: 1px solid #e4c78d;
+  border-left: 4px solid var(--accent);
+}
+
+.feed-header {
+  border-bottom: 2px solid #e4c78d;
+}
+
+/* Color-Coded Mid-Autumn Topic Badges */
+.post-topic[data-topic="React"] {
+  background: #e0e7ff;
+  border-color: #a5b4fc;
+  color: #1e1b4b;
+}
+
+.post-topic[data-topic="Giao diện"] {
+  background: #fce7f3;
+  border-color: #f9a8d4;
+  color: #831843;
+}
+
+.post-topic[data-topic="JavaScript"] {
+  background: #fef3c7;
+  border-color: #fcd34d;
+  color: #7c2d12;
+}
+
+.post-topic[data-topic="Học tập"] {
+  background: #ccfbf1;
+  border-color: #5eead4;
+  color: #115e59;
+}
+
+.post-topic[data-topic="Công nghệ"] {
+  background: #dbeafe;
+  border-color: #93c5fd;
+  color: #1e3a8a;
+}
+
+.post-topic[data-topic="Chia sẻ"] {
+  background: #fee2e2;
+  border-color: #fca5a5;
+  color: #991b1b;
+}
+
+/* Top-3 Podium Medals in Leaderboard */
+.member-list li:nth-child(1) .member-rank-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ffd54f, #e5a100);
+  color: #231510;
+}
+
+.member-list li:nth-child(2) .member-rank-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.member-list li:nth-child(3) .member-rank-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: #fed7aa;
+  color: #7c2d12;
+}
+
+.member-bar-fill {
+  background: linear-gradient(90deg, #b42318 0%, #e5a100 60%, #ffd54f 100%);
+}
+
+/* Primary Buttons Pop Clearly */
+.toggle-form-btn,
+.toggle-btn,
+.composer-submit-btn,
+.panel-primary-btn,
+.auth-submit-btn {
+  background: linear-gradient(135deg, #b42318 0%, #8f1912 100%);
+  border-color: #8f1912;
+  color: #ffffff;
+  box-shadow: 0 2px 6px rgba(143, 25, 18, 0.24);
+}
+
+.toggle-form-btn:hover,
+.toggle-btn:hover,
+.composer-submit-btn:hover,
+.panel-primary-btn:hover,
+.auth-submit-btn:hover {
+  background: linear-gradient(135deg, #c92a20 0%, #9e1c14 100%);
+  border-color: #9e1c14;
+}
+
+@media (max-width: 900px) {
+  .star-lantern-left,
+  .star-lantern-right {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .star-lantern-svg {
+    animation: none !important;
   }
 }

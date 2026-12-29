@@ -52,7 +52,7 @@ function PostCard({
         </div>
 
         {post.topic && (
-          <span className="post-topic">
+          <span className="post-topic" data-topic={post.topic}>
             <HighlightedText text={post.topic} query={searchQuery} />
           </span>
         )}
